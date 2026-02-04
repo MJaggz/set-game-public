@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a3a, #0d1520);
+    color: #f0f8ff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(0, 30, 60, 0.7);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #60a5fa;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 20, 40, 0.8);
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.game-board {
+    margin-bottom: 30px;
+}
+
+/* Colors */
+.red {
+    background-color: #ef4444;
+}
+
+.green {
+    background-color: #10b981;
+}
+
+.purple {
+    background-color: #8b5cf6;
+}
+
+
+.instructions {
+    background: rgba(0, 20, 40, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.instructions h3 {
+    color: #60a5fa;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructions p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.instructions ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.set-rules {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+    grid-template-columns: repeat(4, 1fr);
+
+}
+
+.rule-item {
+    background: rgba(30, 41, 59, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.rule-item i {
+    color: #60a5fa;
+    margin-right: 10px;
+}
+
+.selected-cards {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    min-height: 120px;
+}
+
+.selected-card-placeholder {
+    width: 80px;
+    height: 120px;
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 8px;
+    border: 2px dashed #475569;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #94a3b8;
+}
+

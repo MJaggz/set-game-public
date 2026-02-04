@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Game</title>
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Set Game</h1>
+            <p>Find sets of three cards where each feature is either all the same or all different</p>
+        </header>
+
+        <div class="game-info">
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="sets-found">0</div>
+                    <div class="stat-label">Sets Found</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="cards-left">81</div>
+                    <div class="stat-label">Cards Left</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="timer">00:00</div>
+                    <div class="stat-label">Time</div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="new-game-btn">
+                     New Game
+                </button>
+                <button id="hint-btn">
+                    Hint
+                </button>
+                <button id="add-cards-btn" disabled>
+                     Add 3 Cards
+                </button>
+            </div>
+        </div>
+
+        <div class="game-board" id="game-board">
+            <!-- Cards will be dynamically added here -->
+        </div>
+
+        <div class="instructions">
+            <h3>How to Play</h3>
+            <p>Select 3 cards that form a "SET". For each of the 4 features (shape, color, number, shading), the 3 cards must be either:</p>
+            <ul>
+                <li>All the SAME, or</li>
+                <li>All DIFFERENT</li>
+            </ul>
+            
+            <div class="set-rules">
+                <div class="rule-item">
+                    <strong>Shapes:</strong> Diamond, Oval, or Squiggle
+                </div>
+                <div class="rule-item">
+                    <strong>Colors:</strong> Red, Green, or Purple
+                </div>
+                <div class="rule-item">
+                    <strong>Numbers:</strong> 1, 2, or 3 shapes on the card
+                </div>
+                <div class="rule-item">
+                    <strong>Shading:</strong> Solid, Striped, or Outlined
+                </div>
+            </div>
+            
+            <p style="margin-top: 15px;"><strong>Example:</strong> If 2 cards have solid shading and 1 has striped shading, that's NOT a set. All 3 must have the same shading OR all 3 must have different shading.</p>
+        </div>
+    </div>
+
+</body>
+</html>
