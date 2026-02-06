@@ -1,4 +1,13 @@
+/* 
+Used developer.mozilla.org and css-tricks.com as references 
+Used https://playset.netlify.app/ and https://smart-games.org/en/set/ as inspiration for design and layout
+Examples: webkit-background-clip for gradient text
+*/
+
+/* Global Styles and Resets */
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -13,7 +22,6 @@ body {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding-top: 20px;
 }
 
 header {
@@ -28,12 +36,16 @@ header {
 h1 {
     font-size: 3rem;
     margin-bottom: 10px;
-    color: #60a5fa;
+    background: linear-gradient(to right, #6ee7b7, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text; /* Clips the background to the text */
+    background-clip: text;
+    color: transparent;
 }
+/* Game Info Section */
 
 .game-info {
-    display: flex;
-    justify-content: space-between;
+    display: flex; /* This allows for a flexible layout */
+    justify-content: space-between; /* Space between items */
     align-items: center;
     background: rgba(0, 20, 40, 0.8);
     padding: 15px 25px;
@@ -57,32 +69,129 @@ h1 {
 }
 
 .stat-label {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: #94a3b8;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 .controls {
     display: flex;
-    gap: 15px;
+    gap: 15px; /* Space between divs control and stats */
 }
 
+/* Buttons */
 button {
     background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
     color: white;
-    border: none;
+    border: none; /* removes default border */
     padding: 12px 24px;
     border-radius: 8px;
+    cursor: pointer; /*Changes cursor to pointer on hover*/
     font-weight: bold;
     font-size: 1rem;
-    display: flex;
+    transition: all 0.3s ease; /* Easy smooth transition for hover effects */
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
+
+button:hover {
+    background: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+button:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Game board and cards */
 .game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     margin-bottom: 30px;
+    min-height: 400px;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.9);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    border: 3px solid transparent;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.card.selected {
+    border-color: #60a5fa;
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+}
+
+.card.in-set {
+    border-color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.card-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+}
+
+/* Shapes inside Card. Shapes gotten from CSS-tricks */
+.shape-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+}
+
+.diamond, .oval, .squiggle {
+    display: inline-block;
+}
+
+/* Diamond shape */
+.diamond {
+    width: 30px;
+    height: 30px;
+    transform: rotate(45deg);
+}
+
+/* Oval shape */
+.oval {
+    width: 40px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+/* Squiggle shape */
+.squiggle {
+    width: 35px;
+    height: 20px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
 }
 
 /* Colors */
@@ -96,6 +205,54 @@ button {
 
 .purple {
     background-color: #8b5cf6;
+}
+
+/* Shading. Gotten from CSS-tricks */
+.solid {
+    opacity: 1;
+}
+
+.striped {
+    opacity: 0.6;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 5px,
+        rgba(255, 255, 255, 0.3) 5px,
+        rgba(255, 255, 255, 0.3) 10px
+    );
+}
+
+.outlined {
+    background-color: transparent;
+    border-width: 3px;
+    border-style: solid;
+}
+
+/* Border colors for outlined shading */
+.outlined.red {
+    border-color: #ef4444;
+}
+
+.outlined.green {
+    border-color: #10b981;
+}
+
+.outlined.purple {
+    border-color: #8b5cf6;
+}
+
+/* Number of shapes #-shape -> .shape-container*/
+.one-shape .shape-container {
+    justify-content: center;
+}
+
+.two-shapes .shape-container {
+    justify-content: space-around;
+}
+
+.three-shapes .shape-container {
+    justify-content: space-around;
 }
 
 
@@ -129,12 +286,12 @@ button {
     line-height: 1.5;
 }
 
+/* grid-template-columns  */
 .set-rules {
     display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
     gap: 15px;
     margin-top: 15px;
-    grid-template-columns: repeat(4, 1fr);
-
 }
 
 .rule-item {
@@ -143,28 +300,52 @@ button {
     border-radius: 8px;
 }
 
-.rule-item i {
-    color: #60a5fa;
-    margin-right: 10px;
-}
-
-.selected-cards {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
-    min-height: 120px;
-}
-
-.selected-card-placeholder {
-    width: 80px;
-    height: 120px;
-    background: rgba(30, 41, 59, 0.5);
-    border-radius: 8px;
-    border: 2px dashed #475569;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
     color: #94a3b8;
+    font-size: 0.9rem;
 }
 
+/* Responsive adjustments. This is what happens when the screen size is reduced */
+@media (max-width: 768px) {
+    .game-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .controls {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+@media (max-width: 1200px) {
+    .game-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .game-board {
+        grid-template-columns: 2fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board {
+        grid-template-columns: 1fr;
+    }
+}
+}
