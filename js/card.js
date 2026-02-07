@@ -1,6 +1,6 @@
-export class Card {
+export default class Card {
 
-  // Private object that contains the card properties (shape, color, fill)
+  // Private object that contains the card properties (shape, color, fill, numOfShapes)
   #cardProps = {};
 
   constructor() {
@@ -8,69 +8,79 @@ export class Card {
     const cardFeatureElements = [
       Card.#chooseRandomElem1To3(["diamond", "oval", "squiggle"]), //Randomly chooses shape given the options
       Card.#chooseRandomElem1To3(["red", "green", "purple"]), //Randomly chooses color given the options
-      Card.#chooseRandomElem1To3(["solid", "striped", "outlined"]) //Randomly chooses fill given the options
+      Card.#chooseRandomElem1To3(["solid", "striped", "outlined"]), //Randomly chooses fill given the options
+      Card.#chooseRandomElem1To3([1, 2, 3]) //Randomly chooses number of shpaes b/w 1-3
     ];
 
     // Sets the card properties using the array above
-    this.#setProps(cardFeatureElements[0], cardFeatureElements[1], cardFeatureElements[2]);
+    this.#setProps(cardFeatureElements[0], cardFeatureElements[1], cardFeatureElements[2], cardFeatureElements[3]);
 
-    return this.#createNewCard();
+    this.cardElement = this.#createNewCard();
   };
 
   // Private function that creates a random card element, according to specifications of the game
   #createNewCard() {
+
+    // Creates div elements for a card, according to the index.html/css specification
     const newCard = document.createElement("div");
     newCard.classList.add("card");
 
     const innerCard = document.createElement("div");
     innerCard.classList.add("card-inner");
-    innerCard.classList.add(Card.#chooseRandomElem1To3(["one-shape", "two-shapes", "three-shapes"]));
 
     const shapeContainer = document.createElement("div");
     shapeContainer.classList.add("shape-container");
 
+    // Contains shape div elements, depending on the number of shapes as specified in the properties
     const shapeElems = [];
 
-    if (innerCard.classList.contains("one-shape")) {
+    if (this.#cardProps.numOfShapes === 1) {
+      innerCard.classList.add("one-shape");
       shapeElems[0] = document.createElement("div");
     }
-    else if (innerCard.classList.contains("two-shapes")) {
+    else if (this.#cardProps.numOfShapes === 2) {
+      innerCard.classList.add("two-shapes");
       shapeElems[0] = document.createElement("div");
       shapeElems[1] = document.createElement("div");
     } else {
+      innerCard.classList.add("three-shapes");
       shapeElems[0] = document.createElement("div");
       shapeElems[1] = document.createElement("div");
       shapeElems[2] = document.createElement("div");
     };
 
-    for (elem in shapeElems) {
-      elem.classList.add(this.#cardProps.shape);
-      elem.classList.add(this.#cardProps.color);
-      elem.classList.add(this.#cardProps.fill);
+    //Loop fills out features for each shape div element,
+    // and appends them to 'shapeContainer'
+    for (let i = 0; i < shapeElems.length; i++) {
+      shapeElems[i].classList.add(this.#cardProps.shape);
+      shapeElems[i].classList.add(this.#cardProps.color);
+      shapeElems[i].classList.add(this.#cardProps.fill);
 
-      shapeContainer.appendChild(elem);
+      shapeContainer.appendChild(shapeElems[i]);
     };
 
     innerCard.appendChild(shapeContainer);
     newCard.appendChild(innerCard);
 
+    // Returns the fully formed card element, built according to specifications in index.html/css
     return newCard;
   };
 
   // Private function to set the card properties
-  #setProps(shape, color, fill) {
+  #setProps(shape, color, fill, numOfShapes) {
     this.#cardProps.shape = shape;
     this.#cardProps.color = color;
     this.#cardProps.fill = fill;
+    this.#cardProps.numOfShapes = numOfShapes;
   };
 
-  // Function that returns the card properties (shape, color, fill)
+  // Function that returns the card properties (shape, color, fill, numOfShapes)
   getProps() {
     return this.#cardProps;
   };
 
-  // Private function that randomly chooses one of three elements in the array
+  // Private function that randomly chooses one of three elements in the given array
   static #chooseRandomElem1To3(array) {
-    return array[Math.floor(Math.random * 3)];
+    return array[Math.floor(Math.random() * 3)];
   }
 };
