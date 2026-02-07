@@ -1,6 +1,6 @@
 export default class Card {
 
-  // Private object that contains the card properties (shape, color, fill, numOfShapes)
+  // Private object that contains the card properties (shape, color, shading, numOfShapes)
   #cardProps = {};
 
   constructor() {
@@ -8,7 +8,7 @@ export default class Card {
     const cardFeatureElements = [
       Card.#chooseRandomElem1To3(["diamond", "oval", "squiggle"]), //Randomly chooses shape given the options
       Card.#chooseRandomElem1To3(["red", "green", "purple"]), //Randomly chooses color given the options
-      Card.#chooseRandomElem1To3(["solid", "striped", "outlined"]), //Randomly chooses fill given the options
+      Card.#chooseRandomElem1To3(["solid", "striped", "outlined"]), //Randomly chooses shading given the options
       Card.#chooseRandomElem1To3([1, 2, 3]) //Randomly chooses number of shpaes b/w 1-3
     ];
 
@@ -54,7 +54,7 @@ export default class Card {
     for (let i = 0; i < shapeElems.length; i++) {
       shapeElems[i].classList.add(this.#cardProps.shape);
       shapeElems[i].classList.add(this.#cardProps.color);
-      shapeElems[i].classList.add(this.#cardProps.fill);
+      shapeElems[i].classList.add(this.#cardProps.shading);
 
       shapeContainer.appendChild(shapeElems[i]);
     };
@@ -67,14 +67,14 @@ export default class Card {
   };
 
   // Private function to set the card properties
-  #setProps(shape, color, fill, numOfShapes) {
+  #setProps(shape, color, shading, numOfShapes) {
     this.#cardProps.shape = shape;
     this.#cardProps.color = color;
-    this.#cardProps.fill = fill;
+    this.#cardProps.shading = shading;
     this.#cardProps.numOfShapes = numOfShapes;
   };
 
-  // Function that returns the card properties (shape, color, fill, numOfShapes)
+  // Function that returns the card properties (shape, color, shading, numOfShapes)
   getProps() {
     return this.#cardProps;
   };
