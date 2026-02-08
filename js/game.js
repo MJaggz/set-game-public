@@ -49,24 +49,24 @@ document.addEventListener('DOMContentLoaded', () => {
 // Function that return true if the card elements in the array form a set.
 // PARAM: arrayOfCards (an array of 3 Card objects)
 function checkForSet(arrayOfCards) {
-    let checks = [true, true, true, true];
+    const checks = [true, true, true, true];
 
-    let shapeCheck = [
+    const shapeCheck = [
         arrayOfCards[0].getProps().shape,
         arrayOfCards[1].getProps().shape,
         arrayOfCards[2].getProps().shape,
     ];
-    let colorCheck = [
+    const colorCheck = [
         arrayOfCards[0].getProps().color,
         arrayOfCards[1].getProps().color,
         arrayOfCards[2].getProps().color,
     ];
-    let shadingCheck = [
+    const shadingCheck = [
         arrayOfCards[0].getProps().shading,
         arrayOfCards[1].getProps().shading,
         arrayOfCards[2].getProps().shading,
     ];
-    let numOfShapesCheck = [
+    const numOfShapesCheck = [
         arrayOfCards[0].getProps().numOfShapes,
         arrayOfCards[1].getProps().numOfShapes,
         arrayOfCards[2].getProps().numOfShapes,
