@@ -2,8 +2,6 @@ export default class Card {
 
   // Private object that contains the card properties (shape, color, shading, numOfShapes)
   #cardProps = {};
-  #cardElement = null;
-
 
   constructor() {
     // Array to store the randomly decides properties of the card
@@ -18,8 +16,6 @@ export default class Card {
     this.#setProps(cardFeatureElements[0], cardFeatureElements[1], cardFeatureElements[2], cardFeatureElements[3]);
 
     this.cardElement = this.#createNewCard();
-    this.#addClickEvent();
-
   };
 
   // Private function that creates a random card element, according to specifications of the game
@@ -69,18 +65,6 @@ export default class Card {
     // Returns the fully formed card element, built according to specifications in index.html/css
     return newCard;
   };
-
-    #addClickEvent() {
-    this.#cardElement.addEventListener('click', () => {
-      this.#cardElement.classList.toggle('selected');
-      console.log("Card clicked! Properties:", this.#cardProps);
-      // You'll need to communicate with the Game class here
-    });
-  }
-
-  get cardElement() {
-    return this.#cardElement;
-  }
 
   // Private function to set the card properties
   #setProps(shape, color, shading, numOfShapes) {
