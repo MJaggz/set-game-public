@@ -1,3 +1,5 @@
+import Card from "./card.js";
+
 class Game{
     constructor(){
         //html element for timer
@@ -20,27 +22,5 @@ class Game{
 
 }
 
-//initialize the game when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    // this starts the game and sets up event listeners
-    const gameInstance = new Game();
-    // Gets all card elements
-    cards = document.querySelectorAll('.card');
-    selectedCards = [];
-    // Checks all cards and adds click event listener to toggle selected class
-    for (let card of cards) {
-        card.addEventListener('click', () => {
-            // Toggles the 'selected' class on the clicked card. Adds or removes the class based on current state.
-            card.classList.toggle('selected');
-            selectedCards.push(card);
-            if (selectedCards.length === 3) {
-                // This is where we could check for a valid set
-                for (let selectedCard of selectedCards) {
-                    selectedCard.classList.remove('selected');
-                }
-                selectedCards = []; 
-            }
-        });
-    }
-});
+
 
