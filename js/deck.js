@@ -1,4 +1,4 @@
-export default class Deck {
+class Deck {
 
   #diamondTree = new Deck.#TreeNode("diamond");
   #ovalTree = new Deck.#TreeNode("oval");
