@@ -1,4 +1,4 @@
-export default class Card {
+class Card {
 
   // Private object that contains the card properties (shape, color, shading, numOfShapes)
   #cardProps = {};
