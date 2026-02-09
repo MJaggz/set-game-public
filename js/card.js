@@ -25,6 +25,12 @@ class Card {
     const newCard = document.createElement("div");
     newCard.classList.add("card");
 
+    // Connects the dataset properties of the card element to the card properties for easy access later on when checking for sets
+    newCard.dataset.shape = this.#cardProps.shape;
+    newCard.dataset.color = this.#cardProps.color;
+    newCard.dataset.shading = this.#cardProps.shading;
+    newCard.dataset.number = this.#cardProps.numOfShapes;
+
 
     const innerCard = document.createElement("div");
     innerCard.classList.add("card-inner");

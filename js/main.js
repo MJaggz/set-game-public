@@ -85,24 +85,24 @@ function checkForSet(arrayOfCards) {
     const checks = [true, true, true, true];
 
     const shapeCheck = [
-        arrayOfCards[0].shape,
-        arrayOfCards[1].shape,
-        arrayOfCards[2].shape,
+        arrayOfCards[0].dataset.shape,
+        arrayOfCards[1].dataset.shape,
+        arrayOfCards[2].dataset.shape,
     ];
     const colorCheck = [
-        arrayOfCards[0].color,
-        arrayOfCards[1].color,
-        arrayOfCards[2].color,
+        arrayOfCards[0].dataset.color,
+        arrayOfCards[1].dataset.color,
+        arrayOfCards[2].dataset.color,
     ];
     const shadingCheck = [
-        arrayOfCards[0].shading,
-        arrayOfCards[1].shading,
-        arrayOfCards[2].shading,
+        arrayOfCards[0].dataset.shading,
+        arrayOfCards[1].dataset.shading,
+        arrayOfCards[2].dataset.shading,
     ];
     const numOfShapesCheck = [
-        arrayOfCards[0].numOfShapes,
-        arrayOfCards[1].numOfShapes,
-        arrayOfCards[2].numOfShapes,
+        arrayOfCards[0].dataset.numOfShapes,
+        arrayOfCards[1].dataset.numOfShapes,
+        arrayOfCards[2].dataset.numOfShapes,
     ];
 
     // Checks if the cards have all different or all same shapes
