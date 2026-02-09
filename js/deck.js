@@ -112,8 +112,7 @@ class Deck {
     return noDuplicate;
   };
 
-  // Private function that returns a number that conincides
-  // with a specific property of a Card object. Used for indexing.
+
   #getNumForProperty(prop) {
     let indexNum = 0;
     if (prop === "diamond" || prop === "red" || prop === "solid" || prop === 1) {
