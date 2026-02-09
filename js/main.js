@@ -11,7 +11,7 @@ let selectedCards = [];
 // First lets generate the first 12 cards.
 for (let i = 0; i < 12; i++) {
     const newCard = new Card();
-    cards.push(newCard.cardElement);
+    cards.push(newCard);
     gameBoard.appendChild(newCard.cardElement);
 }
 
@@ -20,7 +20,7 @@ reset.addEventListener("click", () => {
     gameBoard.innerHTML = "";
     for (let i = 0; i < 12; i++) {
         const newCard = new Card();
-        cards.push(newCard.cardElement);
+        cards.push(newCard);
         gameBoard.appendChild(newCard.cardElement);
     }
 });
@@ -30,16 +30,16 @@ const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
-        card.addEventListener("click", () => {
+        card.cardElement.addEventListener("click", () => {
             // If already selected then deselect
-            if (card.classList.contains("selected")) {
-                card.classList.remove("selected");
+            if (card.cardElement.classList.contains("selected")) {
+                card.cardElement.classList.remove("selected");
                 // Checks the selectedCards array for the card that was deselected, and removes it from the array
-                selectedCards = selectedCards.filter(c => c !== card);
+                selectedCards = selectedCards.filter(c => c.cardElement !== card.cardElement);
             }
             // If not selected then select
             else if (selectedCards.length < 3) {
-                card.classList.add("selected");
+                card.cardElement.classList.add("selected");
                 selectedCards.push(card);
             }
             // Enable / disable Check Set button if selectedCards array has 3 cards in it or not
@@ -49,7 +49,7 @@ startGameBtn.addEventListener("click", () => {
 
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
-        selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
+        selectedCards.forEach(card => console.log(card.cardElement.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
         const isSet = checkForSet(selectedCards);
 
         if (isSet) {
@@ -58,7 +58,7 @@ startGameBtn.addEventListener("click", () => {
             console.log("Not a set.");
         }
         // Reset selection
-        selectedCards.forEach(card => card.classList.remove("selected"));
+        selectedCards.forEach(card => card.cardElement.classList.remove("selected"));
         selectedCards = [];
         checkSetBtn.disabled = true;
     });
