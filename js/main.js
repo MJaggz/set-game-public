@@ -1,5 +1,3 @@
-import Card from "./card.js";
-import Game from "./game.js";
 
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
@@ -9,7 +7,7 @@ const cards = []
 let selectedCards = [];
 
 // First lets generate the first 12 cards.
-function deal12(){
+function deal12() {
     //clear board
     gameBoard.innerHTML = "";
     cards.length = 0;
@@ -18,22 +16,22 @@ function deal12(){
 
     const seen = new Set();
 
-    while (cards.length <12) {
+    while (cards.length < 12) {
         const newCardObj = new Card();
         //card props for uniqueness
-        const {shape, color, shading, numOfShapes} = newCardObj.getProps();
+        const { shape, color, shading, numOfShapes } = newCardObj.getProps();
         const key = `${shape}|${color}|${shading}|${numOfShapes}`;
 
-        if(seen.has(key)){
+        if (seen.has(key)) {
             //duplicate card = re-roll
             continue;
-        }else{
+        } else {
             seen.add(key);
             newCardObj.cardElement.dataset.key = key;
             cards.push(newCardObj.cardElement);
             gameBoard.appendChild(newCardObj.cardElement);
         }
-}
+    }
 }
 
 deal12();
