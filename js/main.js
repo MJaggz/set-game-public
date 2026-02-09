@@ -1,3 +1,6 @@
+import Card from "./card.js";
+
+
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
