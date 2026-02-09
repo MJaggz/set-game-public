@@ -1,4 +1,5 @@
-
+import Card from "./card.js";
+import Game from "./game.js";
 
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
@@ -8,20 +9,36 @@ const cards = []
 let selectedCards = [];
 
 // First lets generate the first 12 cards.
-for (let i = 0; i < 12; i++) {
-    const newCard = new Card();
-    cards.push(newCard);
-    gameBoard.appendChild(newCard.cardElement);
+function deal12(){
+    //clear board
+    gameBoard.innerHTML = "";
+    cards.length = 0;
+    selectedCards = [];
+    checkSetBtn.disabled = true;
+
+    const seen = new Set();
+
+    while (cards.length <12) {
+        const newCardObj = new Card();
+        //card props for uniqueness
+        const {shape, color, shading, numOfShapes} = newCardObj.getProps();
+        const key = `${shape}|${color}|${shading}|${numOfShapes}`;
+
+        if(seen.has(key)){
+            //duplicate card = re-roll
+            continue;
+        }else{
+            seen.add(key);
+            newCardObj.cardElement.dataset.key = key;
+            cards.push(newCardObj.cardElement);
+            gameBoard.appendChild(newCardObj.cardElement);
+        }
+}
 }
 
+deal12();
 reset.addEventListener("click", () => {
-    // Clear the game board
-    gameBoard.innerHTML = "";
-    for (let i = 0; i < 12; i++) {
-        const newCard = new Card();
-        cards.push(newCard);
-        gameBoard.appendChild(newCard.cardElement);
-    }
+    deal12();
 });
 
 // Only start the game when the start button is clicked, which will enable all features
@@ -136,3 +153,4 @@ function checkForSet(arrayOfCards) {
     // All of the checks need to be true, for cards in the array to form a set
     return (checks[0] && checks[1] && checks[2] && checks[3]);
 };
+
