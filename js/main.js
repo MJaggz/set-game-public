@@ -64,6 +64,7 @@ startGameBtn.addEventListener("click", () => {
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
         selectedCards.forEach(card => console.log(card.cardElement.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
+        selectedCards.forEach(card => console.log(card.getProps()));
         const isSet = checkForSet(selectedCards);
 
         if (isSet) {
@@ -151,4 +152,3 @@ function checkForSet(arrayOfCards) {
     // All of the checks need to be true, for cards in the array to form a set
     return (checks[0] && checks[1] && checks[2] && checks[3]);
 };
-
