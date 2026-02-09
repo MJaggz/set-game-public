@@ -1,3 +1,4 @@
+
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
@@ -43,16 +44,16 @@ const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
-        card.cardElement.addEventListener("click", () => {
+        card.addEventListener("click", () => {
             // If already selected then deselect
-            if (card.cardElement.classList.contains("selected")) {
-                card.cardElement.classList.remove("selected");
+            if (card.classList.contains("selected")) {
+                card.classList.remove("selected");
                 // Checks the selectedCards array for the card that was deselected, and removes it from the array
-                selectedCards = selectedCards.filter(c => c.cardElement !== card.cardElement);
+                selectedCards = selectedCards.filter(c => c !== card);
             }
             // If not selected then select
             else if (selectedCards.length < 3) {
-                card.cardElement.classList.add("selected");
+                card.classList.add("selected");
                 selectedCards.push(card);
             }
             // Enable / disable Check Set button if selectedCards array has 3 cards in it or not
@@ -62,8 +63,8 @@ startGameBtn.addEventListener("click", () => {
 
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
-        selectedCards.forEach(card => console.log(card.cardElement.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
-        selectedCards.forEach(card => console.log(card.getProps()));
+        selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
+        selectedCards.forEach(card => console.log(card));
         const isSet = checkForSet(selectedCards);
 
         if (isSet) {
@@ -72,7 +73,7 @@ startGameBtn.addEventListener("click", () => {
             console.log("Not a set.");
         }
         // Reset selection
-        selectedCards.forEach(card => card.cardElement.classList.remove("selected"));
+        selectedCards.forEach(card => card.classList.remove("selected"));
         selectedCards = [];
         checkSetBtn.disabled = true;
     });
@@ -84,24 +85,24 @@ function checkForSet(arrayOfCards) {
     const checks = [true, true, true, true];
 
     const shapeCheck = [
-        arrayOfCards[0].getProps().shape,
-        arrayOfCards[1].getProps().shape,
-        arrayOfCards[2].getProps().shape,
+        arrayOfCards[0].shape,
+        arrayOfCards[1].shape,
+        arrayOfCards[2].shape,
     ];
     const colorCheck = [
-        arrayOfCards[0].getProps().color,
-        arrayOfCards[1].getProps().color,
-        arrayOfCards[2].getProps().color,
+        arrayOfCards[0].color,
+        arrayOfCards[1].color,
+        arrayOfCards[2].color,
     ];
     const shadingCheck = [
-        arrayOfCards[0].getProps().shading,
-        arrayOfCards[1].getProps().shading,
-        arrayOfCards[2].getProps().shading,
+        arrayOfCards[0].shading,
+        arrayOfCards[1].shading,
+        arrayOfCards[2].shading,
     ];
     const numOfShapesCheck = [
-        arrayOfCards[0].getProps().numOfShapes,
-        arrayOfCards[1].getProps().numOfShapes,
-        arrayOfCards[2].getProps().numOfShapes,
+        arrayOfCards[0].numOfShapes,
+        arrayOfCards[1].numOfShapes,
+        arrayOfCards[2].numOfShapes,
     ];
 
     // Checks if the cards have all different or all same shapes
