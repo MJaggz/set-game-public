@@ -29,7 +29,7 @@ class Card {
     newCard.dataset.shape = this.#cardProps.shape;
     newCard.dataset.color = this.#cardProps.color;
     newCard.dataset.shading = this.#cardProps.shading;
-    newCard.dataset.number = this.#cardProps.numOfShapes;
+    newCard.dataset.numOfShapes = this.#cardProps.numOfShapes;
 
 
     const innerCard = document.createElement("div");

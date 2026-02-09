@@ -11,7 +11,6 @@ function deal12() {
     //clear board
     gameBoard.innerHTML = "";
     cards.length = 0;
-    selectedCards = [];
     checkSetBtn.disabled = true;
 
     const seen = new Set();
@@ -28,7 +27,7 @@ function deal12() {
         } else {
             seen.add(key);
             newCardObj.cardElement.dataset.key = key;
-            cards.push(newCardObj.cardElement);
+            cards.push(newCardObj.cardElement); // You already add cardElement here, so we don't need it at the bottom
             gameBoard.appendChild(newCardObj.cardElement);
         }
     }
@@ -82,6 +81,7 @@ startGameBtn.addEventListener("click", () => {
 // Function that return true if the card elements in the array form a set.
 // PARAM: arrayOfCards (an array of 3 Card objects)
 function checkForSet(arrayOfCards) {
+    console.log(arrayOfCards);
     const checks = [true, true, true, true];
 
     const shapeCheck = [
@@ -89,21 +89,29 @@ function checkForSet(arrayOfCards) {
         arrayOfCards[1].dataset.shape,
         arrayOfCards[2].dataset.shape,
     ];
+    console.log(shapeCheck);
+
     const colorCheck = [
         arrayOfCards[0].dataset.color,
         arrayOfCards[1].dataset.color,
         arrayOfCards[2].dataset.color,
     ];
+        console.log(colorCheck);
+
     const shadingCheck = [
         arrayOfCards[0].dataset.shading,
         arrayOfCards[1].dataset.shading,
         arrayOfCards[2].dataset.shading,
     ];
+        console.log(shadingCheck);
+
     const numOfShapesCheck = [
         arrayOfCards[0].dataset.numOfShapes,
         arrayOfCards[1].dataset.numOfShapes,
         arrayOfCards[2].dataset.numOfShapes,
     ];
+        console.log(numOfShapesCheck);
+
 
     // Checks if the cards have all different or all same shapes
     if (shapeCheck.includes("diamond") && shapeCheck.includes("oval") && shapeCheck.includes("squiggle")) {
