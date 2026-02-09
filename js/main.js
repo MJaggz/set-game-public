@@ -1,5 +1,4 @@
 
-
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
@@ -49,6 +48,7 @@ startGameBtn.addEventListener("click", () => {
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
         selectedCards.forEach(card => console.log(card.cardElement.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
+        selectedCards.forEach(card => console.log(card.getProps()));
         const isSet = checkForSet(selectedCards);
 
         if (isSet) {
@@ -136,3 +136,15 @@ function checkForSet(arrayOfCards) {
     // All of the checks need to be true, for cards in the array to form a set
     return (checks[0] && checks[1] && checks[2] && checks[3]);
 };
+
+// A Deck can only hold unique cards, and can hold upto 81 cards.
+//
+// DECK CLASS EXAMPLES:
+// const newDeck = new Deck();  (to create a new deck object)
+//
+// FUNCTIONS:
+// newDeck.insert(a Card object); (a deck can only hold unique cards, and rejects duplicates)
+//
+// const hasDuplicate = newDeck.contains(a Card object); (will return true if duplicate exists, false otherwise)
+//
+// newDeck.remove(a Card object); (the card will be removed from the deck)

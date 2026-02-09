@@ -4,7 +4,7 @@ class Card {
   #cardProps = {};
 
   constructor() {
-    // Array to store the randomly decides properties of the card
+    // Array to store the randomly decided properties of the card
     const cardFeatureElements = [
       Card.#chooseRandomElem1To3(["diamond", "oval", "squiggle"]), //Randomly chooses shape given the options
       Card.#chooseRandomElem1To3(["red", "green", "purple"]), //Randomly chooses color given the options
