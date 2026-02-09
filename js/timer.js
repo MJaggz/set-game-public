@@ -1,5 +1,5 @@
 //timer class for the countdown for Set game
-class Timer {
+export default class Timer {
     //constructor for the timer object
     constructor(displayElement, limitMinutes = 5) {
         //html element to display the timer
@@ -7,12 +7,12 @@ class Timer {
         //converting the time limit from mins to secs
         this.timeRemaining = limitMinutes * 60;
         //variable to store timer to stop it later
-        this.interval=null;
+        this.interval = null;
         //one shot timer
         this.hasStarted = false;
     }
     //starting the countdown timer
-    start(){
+    start() {
         //preventing multiple starts
         if (this.hasStarted) return;
         //sets timer as started
@@ -37,7 +37,7 @@ class Timer {
         }, 1000);
     }
     //updating the timer display
-    updateDisplay(){
+    updateDisplay() {
         //calculating mins and secs from total seconds
         const minutes = Math.floor(this.timeRemaining / 60);
         const seconds = this.timeRemaining % 60;
@@ -47,12 +47,12 @@ class Timer {
         this.displayElement.textContent = formattedTime;
     }
     //function to call when time is up
-    onTimeUp(){
+    onTimeUp() {
         //alert for time up
         alert("Time's up!");
     }
     //reset the timer back to initial time
-    reset(){
+    reset() {
         //clearing the interval if running
         clearInterval(this.interval);
         //resetting time remaining to 5 minutes
