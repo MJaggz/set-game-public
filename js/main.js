@@ -1,5 +1,4 @@
-import Card from "./card.js";
-import Game from "./game.js";
+
 
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");

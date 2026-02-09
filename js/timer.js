@@ -1,5 +1,5 @@
 //timer class for the countdown for Set game
-export default class Timer {
+class Timer {
     //constructor for the timer object
     constructor(displayElement, limitMinutes = 5) {
         //html element to display the timer
