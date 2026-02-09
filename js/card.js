@@ -1,4 +1,4 @@
-export default class Card {
+class Card {
 
   // Private object that contains the card properties (shape, color, shading, numOfShapes)
   #cardProps = {};
@@ -24,6 +24,7 @@ export default class Card {
     // Creates div elements for a card, according to the index.html/css specification
     const newCard = document.createElement("div");
     newCard.classList.add("card");
+
 
     const innerCard = document.createElement("div");
     innerCard.classList.add("card-inner");
