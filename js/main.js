@@ -1,6 +1,3 @@
-import Card from "./card.js";
-import Game from "./game.js";
-
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
@@ -50,7 +47,7 @@ startGameBtn.addEventListener("click", () => {
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
         selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
-        const isSet = game.checkForSet(selectedCards);
+        const isSet = checkForSet(selectedCards);
 
         if (isSet) {
             console.log("Found a SET!");

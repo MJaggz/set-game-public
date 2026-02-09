@@ -1,4 +1,4 @@
-export default class Game {
+class Game {
     constructor() {
         //html element for timer
         this.timerDisplay = document.getElementById('timer');
