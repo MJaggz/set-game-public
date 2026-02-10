@@ -2,7 +2,7 @@
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
-const reset = document.getElementById("reset-game-btn");
+// const reset = document.getElementById("reset-game-btn");
 const cards = []
 let selectedCards = [];
 
@@ -34,9 +34,9 @@ function deal12() {
 }
 
 deal12();
-reset.addEventListener("click", () => {
-    deal12();
-});
+// reset.addEventListener("click", () => {
+//     deal12();
+// });
 
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");

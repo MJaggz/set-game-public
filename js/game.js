@@ -17,4 +17,28 @@ class Game {
         this.setsFound = 0;
         this.totalCards = 81;
     }
+    resetGame() {
+    //Reset timer
+    this.timer.reset();
+
+    //Clear board Uii
+    this.gameBoard.innerHTML = "";
+
+    //Clear anything selected
+    document.querySelectorAll(".selected").forEach(card => card.classList.remove("selected"));
+    this.selectedCards = [];
+
+    //Disable check set button until 3 cards are selected again
+    this.checkSetBtn.disabled = true;
+
+    //Reset stats + display
+    this.setsFound = 0;
+    this.totalCards = 81;
+    this.setsFoundEl.textContent = "0";
+    this.cardsLeftEl.textContent = "81";
+
+    //Deal 12 cards
+    //Use the existing deal12 function to populate the board with 12 new cards
+    deal12();
+  }
 }
