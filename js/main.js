@@ -1,5 +1,4 @@
-
-const game = new Game();
+let game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
 const cards = []
@@ -38,6 +37,8 @@ function deal12() {
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
+    game.timer.reset();
+    game.timer.start();
     deal12();
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {

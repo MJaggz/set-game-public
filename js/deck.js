@@ -4,7 +4,7 @@ class Deck {
   #cardProperties = {
     shape: ["diamond", "oval", "squiggle"],
     color: ["red", "green", "purple"],
-    shading: ["solid", "striped", "outline"],
+    shading: ["solid", "striped", "outlined"],
     numOfShapes: [1, 2, 3]
   };
 
