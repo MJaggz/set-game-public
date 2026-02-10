@@ -115,11 +115,11 @@ button:disabled {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-bottom: 30px;
-    min-height: 600px;
+    min-height: 400px;
 }
 
 .card {
-    background: rgba(30, 41, 59, 0.9);
+    background: rgba(42, 58, 82, 0.9);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
