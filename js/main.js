@@ -2,7 +2,7 @@
 const game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
-// const reset = document.getElementById("reset-game-btn");
+const reset = document.getElementById("reset-game-btn");
 const cards = []
 let selectedCards = [];
 
@@ -20,7 +20,6 @@ function deal12() {
         //card props for uniqueness
         const { shape, color, shading, numOfShapes } = newCardObj.getProps();
         const key = `${shape}|${color}|${shading}|${numOfShapes}`;
-
         if (seen.has(key)) {
             //duplicate card = re-roll
             continue;
@@ -34,13 +33,14 @@ function deal12() {
 }
 
 deal12();
-// reset.addEventListener("click", () => {
-//     deal12();
-// });
+reset.addEventListener("click", () => {
+    deal12();
+});
 
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
+    deal12();
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
         card.addEventListener("click", () => {

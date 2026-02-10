@@ -115,11 +115,11 @@ button:disabled {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-bottom: 30px;
-    min-height: 600px;
+    min-height: 400px;
 }
 
 .card {
-    background: rgba(30, 41, 59, 0.9);
+    background: rgba(42, 58, 82, 0.9);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
@@ -187,11 +187,12 @@ button:disabled {
     border-radius: 50%;
 }
 
-/* Squiggle shape */
 .squiggle {
-    width: 35px;
-    height: 20px;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  width: 36px;
+  height: 14px;
+  background: black;
+  border-radius: 50% 20% 50% 20% / 60% 40% 60% 40%;
+  transform: rotate(-15deg);
 }
 
 /* Colors */
