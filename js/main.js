@@ -5,6 +5,8 @@ const gameBoard = document.getElementById("game-board");
 const cards = []
 let selectedCards = [];
 
+const deck = new Deck();
+
 // First lets generate the first 12 cards.
 function deal12() {
     //clear board
@@ -15,7 +17,7 @@ function deal12() {
     const seen = new Set();
 
     while (cards.length < 12) {
-        const newCardObj = new Card();
+        const newCardObj = deck.dealCard();
         //card props for uniqueness
         const { shape, color, shading, numOfShapes } = newCardObj.getProps();
         const key = `${shape}|${color}|${shading}|${numOfShapes}`;
@@ -92,21 +94,21 @@ function checkForSet(arrayOfCards) {
         arrayOfCards[1].dataset.color,
         arrayOfCards[2].dataset.color,
     ];
-        console.log(colorCheck);
+    console.log(colorCheck);
 
     const shadingCheck = [
         arrayOfCards[0].dataset.shading,
         arrayOfCards[1].dataset.shading,
         arrayOfCards[2].dataset.shading,
     ];
-        console.log(shadingCheck);
+    console.log(shadingCheck);
 
     const numOfShapesCheck = [
         arrayOfCards[0].dataset.numOfShapes,
         arrayOfCards[1].dataset.numOfShapes,
         arrayOfCards[2].dataset.numOfShapes,
     ];
-        console.log(numOfShapesCheck);
+    console.log(numOfShapesCheck);
 
 
     // Checks if the cards have all different or all same shapes
