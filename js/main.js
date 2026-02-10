@@ -19,7 +19,6 @@ function deal12() {
         //card props for uniqueness
         const { shape, color, shading, numOfShapes } = newCardObj.getProps();
         const key = `${shape}|${color}|${shading}|${numOfShapes}`;
-
         if (seen.has(key)) {
             //duplicate card = re-roll
             continue;
