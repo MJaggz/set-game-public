@@ -1,10 +1,16 @@
-
-const game = new Game();
+let game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
 const reset = document.getElementById("reset-game-btn");
+if (reset) {
+    reset.addEventListener("click", () => {
+        game.resetGame();
+    });
+}
 const cards = []
 let selectedCards = [];
+
+const deck = new Deck();
 
 // First lets generate the first 12 cards.
 function deal12() {
@@ -16,7 +22,7 @@ function deal12() {
     const seen = new Set();
 
     while (cards.length < 12) {
-        const newCardObj = new Card();
+        const newCardObj = deck.dealCard();
         //card props for uniqueness
         const { shape, color, shading, numOfShapes } = newCardObj.getProps();
         const key = `${shape}|${color}|${shading}|${numOfShapes}`;
@@ -32,14 +38,16 @@ function deal12() {
     }
 }
 
-deal12();
-reset.addEventListener("click", () => {
-    deal12();
-});
+// deal12();
+// reset.addEventListener("click", () => {
+//     deal12();
+// });
 
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
+    game.timer.reset();
+    game.timer.start();
     deal12();
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
@@ -62,12 +70,27 @@ startGameBtn.addEventListener("click", () => {
 
     checkSetBtn.addEventListener("click", () => {
         // Checks for Set
-        selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
-        selectedCards.forEach(card => console.log(card));
-        const isSet = checkForSet(selectedCards);
+        // selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
+        // selectedCards.forEach(card => console.log(card));
+        //const isSet = checkForSet(selectedCards);
+        // const setValid = isSet(selectedCards[0], selectedCards[1], selectedCards[2]);
+        //setValid is true if the selected cards form a set, false if not
+        const setValid = isSet(
+        selectedCards[0],
+        selectedCards[1],
+        selectedCards[2]
+    );
 
-        if (isSet) {
+
+        if (setValid) {
             console.log("Found a SET!");
+            //store the set in confirmed sets
+            saveConfirmedSet(
+            selectedCards[0],
+            selectedCards[1],
+            selectedCards[2]
+        );
+        console.log("Confirmed Sets:", getConfirmedSetCount());
         } else {
             console.log("Not a set.");
         }
@@ -96,21 +119,21 @@ function checkForSet(arrayOfCards) {
         arrayOfCards[1].dataset.color,
         arrayOfCards[2].dataset.color,
     ];
-        console.log(colorCheck);
+    console.log(colorCheck);
 
     const shadingCheck = [
         arrayOfCards[0].dataset.shading,
         arrayOfCards[1].dataset.shading,
         arrayOfCards[2].dataset.shading,
     ];
-        console.log(shadingCheck);
+    console.log(shadingCheck);
 
     const numOfShapesCheck = [
         arrayOfCards[0].dataset.numOfShapes,
         arrayOfCards[1].dataset.numOfShapes,
         arrayOfCards[2].dataset.numOfShapes,
     ];
-        console.log(numOfShapesCheck);
+    console.log(numOfShapesCheck);
 
 
     // Checks if the cards have all different or all same shapes

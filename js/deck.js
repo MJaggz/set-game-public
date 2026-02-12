@@ -4,7 +4,7 @@ class Deck {
   #cardProperties = {
     shape: ["diamond", "oval", "squiggle"],
     color: ["red", "green", "purple"],
-    shading: ["solid", "striped", "outline"],
+    shading: ["solid", "striped", "outlined"],
     numOfShapes: [1, 2, 3]
   };
 
@@ -15,10 +15,10 @@ class Deck {
     const { shape, color, shading, numOfShapes } = this.#cardProperties;
 
     // Loops thru all combinations of card properties, creates and pushes them to holding array
-    for (i = 0; i < shape.length; i++) {
-      for (j = 0; j < color.length; j++) {
-        for (k = 0; k < shading.length; k++) {
-          for (l = 0; l < numOfShapes.length; l++) {
+    for (let i = 0; i < shape.length; i++) {
+      for (let j = 0; j < color.length; j++) {
+        for (let k = 0; k < shading.length; k++) {
+          for (let l = 0; l < numOfShapes.length; l++) {
             const newCard = new Card(shape[i], color[j], shading[k], numOfShapes[l]);
             this.#holdingArray.push(newCard);
           };
@@ -29,6 +29,13 @@ class Deck {
 
   // Returns a random card and removes it from deck
   dealCard() {
-    return this.#holdingArray[Math.floor(Math.random * 81)];
+    const randomIndex = Math.floor(Math.random() * (this.#holdingArray.length));
+    const removedCard = this.#holdingArray.splice(randomIndex, 1)[0];
+    return removedCard;
+  };
+
+  // Returns the size of the deck
+  size() {
+    return this.#holdingArray.length;
   };
 };
