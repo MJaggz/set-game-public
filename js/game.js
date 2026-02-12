@@ -1,28 +1,29 @@
 class Game {
-    constructor() {
-        //html element for timer
-        this.timerDisplay = document.getElementById('timer');
-        //create the timer obj with 5 min limit
-        this.timer = new Timer(this.timerDisplay, 5);
-        //get start game button
-        this.newGameBtn = document.getElementById('new-game-btn');
-        //add event listener to start button
-        this.newGameBtn.addEventListener('click', () => this.timer.start());
+  constructor() {
+    //html element for timer
+    this.timerDisplay = document.getElementById('timer');
+    //create the timer obj with 5 min limit
+    this.timer = new Timer(this.timerDisplay, 5);
+    //get start game button
+    this.newGameBtn = document.getElementById('new-game-btn');
+    //add event listener to start button
+    this.newGameBtn.addEventListener('click', () => this.timer.start());
 
-        this.selectedCards = [];
-        this.setsFound = 0;
-        this.totalCards = 81;
-    }
-    resetGame() {
+    this.setsFound = 0;
+    this.totalCards = 81;
+  }
+  resetGame() {
     //Reset timer
     this.timer.reset();
 
     //Clear board Uii
     this.gameBoard.innerHTML = "";
 
+    //Disable hint button
+    hintBtn.disabled = true;
+
     //Clear anything selected
     document.querySelectorAll(".selected").forEach(card => card.classList.remove("selected"));
-    this.selectedCards = [];
 
     //Disable check set button until 3 cards are selected again
     this.checkSetBtn.disabled = true;

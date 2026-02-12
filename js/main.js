@@ -1,6 +1,10 @@
 let game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
+
+const hintBtn = document.getElementById("hint-btn");
+hintBtn.disabled = true;
+
 const reset = document.getElementById("reset-game-btn");
 if (reset) {
     reset.addEventListener("click", () => {
@@ -12,10 +16,12 @@ let selectedCards = [];
 
 let deck = new Deck();
 
-function resetBoard(){
+function resetBoard() {
     gameBoard.innerHTML = "";
     cards.length = 0;
+    selectedCards.length = 0;
     checkSetBtn.disabled = true;
+    hintBtn.disabled = true;
 }
 
 // First lets generate the first 12 cards.
@@ -26,7 +32,7 @@ function deal(amount = 12) {
 
     for (let i = 0; i < amount; i++) {
         const newCardObj = deck.dealCard();
-        cards.push(newCardObj.cardElement); // You already add cardElement here, so we don't need it at the bottom
+        cards.push(newCardObj.cardElement);
         gameBoard.appendChild(newCardObj.cardElement);
         //card props for uniqueness
         // const { shape, color, shading, numOfShapes } = newCardObj.getProps();
@@ -35,21 +41,42 @@ function deal(amount = 12) {
         //     //duplicate card = re-roll
         //     continue;
         // } else {
-            // seen.add(key);
-            // newCardObj.cardElement.dataset.key = key;
+        // seen.add(key);
+        // newCardObj.cardElement.dataset.key = key;
 
-        }
     }
+}
 
 
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");
+
 startGameBtn.addEventListener("click", () => {
     game.timer.reset();
     game.timer.start();
     deck = new Deck(); // Reset the deck for a new game
     resetBoard();
+
     deal(12); // Deal the initial 12 cards to the board
+
+    let setOnGameBoard = null;
+    //Loop checks if cards array has set, otherwise deals 3 more cards; and repeat
+    while (setOnGameBoard === null) {
+        setOnGameBoard = findAnySet(cards);
+        if (setOnGameBoard === null) {
+            deal(3);
+        } else {
+            console.log("There is a set on board!");
+        };
+    };
+
+    hintBtn.disabled = false; // Enable hint button
+
+    hintBtn.addEventListener("click", () => {
+        generateHint(setOnGameBoard); // Generate hint message
+        hintBtn.disabled = true; // Disable hint btn after use
+    });
+
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
         card.addEventListener("click", () => {
@@ -70,18 +97,12 @@ startGameBtn.addEventListener("click", () => {
     });
 
     checkSetBtn.addEventListener("click", () => {
-        // Checks for Set
-        // selectedCards.forEach(card => console.log(card.dataset)); // Logs the data attributes of the selected cards to the console for testing purposes
-        // selectedCards.forEach(card => console.log(card));
-        //const isSet = checkForSet(selectedCards);
-        // const setValid = isSet(selectedCards[0], selectedCards[1], selectedCards[2]);
         //setValid is true if the selected cards form a set, false if not
         const setValid = isSet(
-        selectedCards[0],
-        selectedCards[1],
-        selectedCards[2]
-    );
-
+            selectedCards[0],
+            selectedCards[1],
+            selectedCards[2]
+        );
 
         if (setValid) {
             console.log("Found a SET!");
@@ -89,20 +110,70 @@ startGameBtn.addEventListener("click", () => {
             selectedCards.forEach(card => gameBoard.removeChild(card));
             deal(3); // Deal 3 new cards to replace the ones that were removed
             saveConfirmedSet(
-            selectedCards[0],
-            selectedCards[1],
-            selectedCards[2]
-        );
-        console.log("Confirmed Sets:", getConfirmedSetCount());
+                selectedCards[0],
+                selectedCards[1],
+                selectedCards[2]
+            );
+            console.log("Confirmed Sets:", getConfirmedSetCount());
+
+            hintBtn.disabled = false; // Enables hint btn 
+
+            setOnGameBoard = null;
+            //Loop checks if cards array has set, otherwise deals 3 more cards; and repeat
+            while (setOnGameBoard === null) {
+                setOnGameBoard = findAnySet(cards);
+                if (setOnGameBoard === null) {
+                    deal(3);
+                } else {
+                    console.log("There is a set on board!");
+                };
+            };
+
         } else {
             console.log("Not a set.");
-        }
+        };
         // Reset selection
         selectedCards.forEach(card => card.classList.remove("selected"));
         selectedCards = [];
         checkSetBtn.disabled = true;
     });
 });
+
+// Function that generates a hint message
+// PARAM: array of 3 cards that form a set
+function generateHint(setOnBoard) {
+    // Randomly picks between attirbutes of the set to display message
+    switch (Math.floor(Math.random() * 4) + 1) {
+        case 1:
+            if (setOnBoard[0].dataset.shape == setOnBoard[1].dataset.shape) {
+                console.log("HINT: The set of cards have all the same shapes.");
+            } else {
+                console.log("HINT: The set of cards have all different shapes.");
+            };
+            break;
+        case 2:
+            if (setOnBoard[0].dataset.color == setOnBoard[1].dataset.color) {
+                console.log("HINT: The set of cards have all the same color.");
+            } else {
+                console.log("HINT: The set of cards have all different colors.");
+            };
+            break;
+        case 3:
+            if (setOnBoard[0].dataset.shading == setOnBoard[1].dataset.shading) {
+                console.log("HINT: The set of cards have all the same shading.");
+            } else {
+                console.log("HINT: The set of cards have all different shading.");
+            };
+            break;
+        case 4:
+            if (setOnBoard[0].dataset.numOfShapes == setOnBoard[1].dataset.numOfShapes) {
+                console.log("HINT: The set of cards have all the same number of shapes.");
+            } else {
+                console.log("HINT: The set of cards have all different number of shapes.");
+            };
+            break;
+    };
+};
 
 // Function that return true if the card elements in the array form a set.
 // PARAM: arrayOfCards (an array of 3 Card objects)
