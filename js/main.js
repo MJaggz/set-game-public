@@ -10,45 +10,46 @@ if (reset) {
 const cards = []
 let selectedCards = [];
 
-const deck = new Deck();
+let deck = new Deck();
 
-// First lets generate the first 12 cards.
-function deal12() {
-    //clear board
+function resetBoard(){
     gameBoard.innerHTML = "";
     cards.length = 0;
     checkSetBtn.disabled = true;
-
-    const seen = new Set();
-
-    while (cards.length < 12) {
-        const newCardObj = deck.dealCard();
-        //card props for uniqueness
-        const { shape, color, shading, numOfShapes } = newCardObj.getProps();
-        const key = `${shape}|${color}|${shading}|${numOfShapes}`;
-        if (seen.has(key)) {
-            //duplicate card = re-roll
-            continue;
-        } else {
-            seen.add(key);
-            newCardObj.cardElement.dataset.key = key;
-            cards.push(newCardObj.cardElement); // You already add cardElement here, so we don't need it at the bottom
-            gameBoard.appendChild(newCardObj.cardElement);
-        }
-    }
 }
 
-// deal12();
-// reset.addEventListener("click", () => {
-//     deal12();
-// });
+// First lets generate the first 12 cards.
+function deal(amount = 12) {
+    //clear board
+
+    // const seen = new Set();
+
+    for (let i = 0; i < amount; i++) {
+        const newCardObj = deck.dealCard();
+        cards.push(newCardObj.cardElement); // You already add cardElement here, so we don't need it at the bottom
+        gameBoard.appendChild(newCardObj.cardElement);
+        //card props for uniqueness
+        // const { shape, color, shading, numOfShapes } = newCardObj.getProps();
+        // const key = `${shape}|${color}|${shading}|${numOfShapes}`;
+        // if (seen.has(key)) {
+        //     //duplicate card = re-roll
+        //     continue;
+        // } else {
+            // seen.add(key);
+            // newCardObj.cardElement.dataset.key = key;
+
+        }
+    }
+
 
 // Only start the game when the start button is clicked, which will enable all features
 const startGameBtn = document.getElementById("new-game-btn");
 startGameBtn.addEventListener("click", () => {
     game.timer.reset();
     game.timer.start();
-    deal12();
+    deck = new Deck(); // Reset the deck for a new game
+    resetBoard();
+    deal(12); // Deal the initial 12 cards to the board
     // For each card element, add an event listener that will support logic
     cards.forEach(card => {
         card.addEventListener("click", () => {
@@ -85,6 +86,8 @@ startGameBtn.addEventListener("click", () => {
         if (setValid) {
             console.log("Found a SET!");
             //store the set in confirmed sets
+            selectedCards.forEach(card => gameBoard.removeChild(card));
+            deal(3); // Deal 3 new cards to replace the ones that were removed
             saveConfirmedSet(
             selectedCards[0],
             selectedCards[1],
