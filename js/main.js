@@ -23,6 +23,25 @@ startGameBtn.addEventListener("click", startGame);
 resetGameBtn.addEventListener("click", resetBoard);
 hintBtn.addEventListener("click", hintBtnHandler);
 checkSetBtn.addEventListener("click", checkSetBtnHandler);
+//Timer end callback function to show end game popup and reset board after time is up
+game.timer.onTimeUp = () => {
+
+    //stop user interactions immediately
+    checkSetBtn.disabled = true;
+    hintBtn.disabled = true;
+
+    //capture score before reset wipes it
+    const finalScore = setsFound;
+
+    // show end game popup
+    showEndGamePopup(`Time's up! Congratulations! You got ${finalScore} sets.`);
+
+    // reset board after popup
+    setTimeout(() => {
+        resetBoard();
+    }, 4000);
+};
+
 
 // Function to generate a hint message based on a set of cards on the board
 // Param: setOnBoard (an array of 3 Card objects that form a set on the board)
@@ -108,7 +127,7 @@ function showPopupSuccess(message) {
     popup.textContent = message;
 
     clearTimeout(popupTimer);
-    popupTimer - setTimeout(() => {
+    popupTimer = setTimeout(() => {
         popup.classList.remove("show", "success", "fail");
         popup.classList.add("hidden");
     }, 2500);
@@ -121,18 +140,30 @@ function showPopupFail() {
     popup.textContent = "Not a set. Try again!";
 
     clearTimeout(popupTimer);
-    popupTimer - setTimeout(() => {
+    popupTimer = setTimeout(() => {
         popup.classList.remove("show", "fail", "success");
         popup.classList.add("hidden");
     }, 1500);
 };
+//Big popup for end game message
+function showEndGamePopup(message) {
+  popup.classList.remove("hidden");
+  popup.classList.add("show", "success", "endgame");//endgame makes it bigger
+  popup.textContent = message;
+
+  clearTimeout(popupTimer);
+  popupTimer = setTimeout(() => {
+    popup.classList.remove("show", "success", "fail", "endgame");
+    popup.classList.add("hidden");
+  }, 4000);//stays a bit longer
+}
 
 // Function to start the game, initializes game state, starts timer, and deals initial cards to the board
 function startGame() {
     resetGameBtn.disabled = false; // Enable reset button once game starts
     startGameBtn.disabled = true; // Disable start button after game starts
     game.resetTimer(); // Start the timer when the game starts
-    deck = new Deck(); // Reset the deck for a new game
+    deck = new Deck(); // Reset the deck for a new game 
     deal(12); // Deal the initial 12 cards to the board
     cardsLeftText.textContent = deck.size();
     hintBtn.disabled = false; // Enable hint button
@@ -159,6 +190,7 @@ function resetBoard() {
     gameBoard.innerHTML = "";
     cards.length = 0;
     selectedCards.length = 0;
+    clearConfirmedSets();
     checkSetBtn.disabled = true;
     hintBtn.disabled = true;
     resetGameBtn.disabled = true; // Disable reset button until game starts
