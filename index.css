@@ -1,9 +1,3 @@
-/* 
-Used developer.mozilla.org and css-tricks.com as references 
-Used https://playset.netlify.app/ and https://smart-games.org/en/set/ as inspiration for design and layout
-Examples: webkit-background-clip for gradient text
-*/
-
 /* Global Styles and Resets */
 * {
     margin: 0;
@@ -37,15 +31,19 @@ h1 {
     font-size: 3rem;
     margin-bottom: 10px;
     background: linear-gradient(to right, #6ee7b7, #3b82f6, #8b5cf6); /* Gradient text */
-    -webkit-background-clip: text; /* Clips the background to the text */
+    -webkit-background-clip: text;
+    /* Clips the background to the text */
     background-clip: text;
     color: transparent;
 }
+
 /* Game Info Section */
 
 .game-info {
-    display: flex; /* This allows for a flexible layout */
-    justify-content: space-between; /* Space between items */
+    display: flex;
+    /* This allows for a flexible layout */
+    justify-content: space-between;
+    /* Space between items */
     align-items: center;
     background: rgba(0, 20, 40, 0.8);
     padding: 15px 25px;
@@ -76,20 +74,24 @@ h1 {
 
 .controls {
     display: flex;
-    gap: 15px; /* Space between divs control and stats */
+    gap: 15px;
+    /* Space between divs control and stats */
 }
 
 /* Buttons */
 button {
     background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
     color: white;
-    border: none; /* removes default border */
+    border: none;
+    /* removes default border */
     padding: 12px 24px;
     border-radius: 8px;
-    cursor: pointer; /*Changes cursor to pointer on hover*/
+    cursor: pointer;
+    /*Changes cursor to pointer on hover*/
     font-weight: bold;
     font-size: 1rem;
-    transition: all 0.3s ease; /* Easy smooth transition for hover effects */
+    transition: all 0.3s ease;
+    /* Easy smooth transition for hover effects */
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -170,7 +172,9 @@ button:disabled {
     height: 100%;
 }
 
-.diamond, .oval, .squiggle {
+.diamond,
+.oval,
+.squiggle {
     display: inline-block;
 }
 
@@ -189,11 +193,11 @@ button:disabled {
 }
 
 .squiggle {
-  width: 36px;
-  height: 14px;
-  background: black;
-  border-radius: 50% 20% 50% 20% / 60% 40% 60% 40%;
-  transform: rotate(-15deg);
+    width: 36px;
+    height: 14px;
+    background: black;
+    border-radius: 50% 20% 50% 20% / 60% 40% 60% 40%;
+    transform: rotate(-15deg);
 }
 
 /* Colors */
@@ -216,13 +220,11 @@ button:disabled {
 
 .striped {
     opacity: 0.6;
-    background-image: repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 5px,
-        rgba(255, 255, 255, 0.3) 5px,
-        rgba(255, 255, 255, 0.3) 10px
-    );
+    background-image: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 5px,
+            rgba(255, 255, 255, 0.3) 5px,
+            rgba(255, 255, 255, 0.3) 10px);
 }
 
 .outlined {
@@ -291,7 +293,8 @@ button:disabled {
 /* grid-template-columns  */
 .set-rules {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns */
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns */
     gap: 15px;
     margin-top: 15px;
 }
@@ -315,7 +318,7 @@ button:disabled {
 .banner {
     width: 100%;
     max-width: 900px;
-    height: 120px;  
+    height: 120px;
     display: block;
     margin: 0 auto 10px auto;
     border-radius: 26px;
@@ -328,41 +331,42 @@ button:disabled {
         flex-direction: column;
         gap: 20px;
     }
-    
+
     .stats {
         width: 100%;
         justify-content: space-around;
     }
-    
+
     .controls {
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
     }
-    
+
     h1 {
         font-size: 2.2rem;
     }
-    
-@media (max-width: 1200px) {
-    .game-board {
-        grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: 1200px) {
+        .game-board {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .game-board {
+            grid-template-columns: 2fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .game-board {
+            grid-template-columns: 1fr;
+        }
     }
 }
 
-@media (max-width: 768px) {
-    .game-board {
-        grid-template-columns: 2fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .game-board {
-        grid-template-columns: 1fr;
-    }
-}
-}
-.popup{
+.popup {
     position: fixed;
     left: 50%;
     top: 24px;
@@ -371,28 +375,28 @@ button:disabled {
     border-radius: 12px;
     font-weight: 600;
     z-index: 9999;
-    box-shadow: 0 10px 30px rgba(0,0,0.35); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0.35);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.popup.show{
+.popup.show {
     display: block;
     opacity: 1;
     transform: translateX(-50%) translateY(6px);
 }
 
-.popup.success{
+.popup.success {
     background: lightgreen;
     color: #0b2a16;
 }
 
-.popup.fail{
+.popup.fail {
     background: red;
     color: #0b2a16;
 }
 
-.hidden{
+.hidden {
     display: none;
 
 }
