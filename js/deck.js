@@ -38,4 +38,8 @@ class Deck {
   size() {
     return this.#holdingArray.length;
   };
+
+  isEmpty() {
+    return this.#holdingArray.length === 0;
+  }
 };
