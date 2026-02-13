@@ -1,6 +1,8 @@
 let game = new Game();
 const checkSetBtn = document.getElementById("check-set-btn");
 const gameBoard = document.getElementById("game-board");
+const popup = document.getElementById("set-popup");
+let popupTimer = null;
 
 const hintBtn = document.getElementById("hint-btn");
 hintBtn.disabled = true;
@@ -106,6 +108,7 @@ startGameBtn.addEventListener("click", () => {
 
         if (setValid) {
             console.log("Found a SET!");
+            showPopupSuccess();
             //store the set in confirmed sets
             selectedCards.forEach(card => gameBoard.removeChild(card));
             deal(3); // Deal 3 new cards to replace the ones that were removed
@@ -131,6 +134,7 @@ startGameBtn.addEventListener("click", () => {
 
         } else {
             console.log("Not a set.");
+            showPopupFail();
         };
         // Reset selection
         selectedCards.forEach(card => card.classList.remove("selected"));
@@ -257,3 +261,23 @@ function checkForSet(arrayOfCards) {
     // All of the checks need to be true, for cards in the array to form a set
     return (checks[0] && checks[1] && checks[2] && checks[3]);
 };
+
+function showPopupSuccess(msg, success){
+
+    popup.classList.remove("hidden");
+    popup.classList.add("show", "success");
+    popup.textContent = "Set Found!";
+
+}
+
+function showPopupFail(msg, fail){
+    popup.classList. remove("hidden");
+    popup.classList.add("show","fail");
+    popup.textContent = "Not a set. Try again!";
+
+    clearTimeout(popupTimer);
+    popupTimer - setTimeout(()=> {
+        popup.classList.remove("show", "success");
+        popup.classList.add("hidden");
+    },1500);
+}
