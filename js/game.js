@@ -5,13 +5,14 @@ class Game {
     //create the timer obj with 5 min limit
     this.timer = new Timer(this.timerDisplay, 5);
     //get start game button
-    this.newGameBtn = document.getElementById('new-game-btn');
+    this.startGameBtn = document.getElementById('start-game-btn');
     //add event listener to start button
-    this.newGameBtn.addEventListener('click', () => this.timer.start());
+    this.startGameBtn.addEventListener('click', () => this.timer.start());
 
     this.setsFound = 0;
     this.totalCards = 81;
   }
+  
   resetGame() {
     //Reset timer
     this.timer.reset();
@@ -37,5 +38,10 @@ class Game {
     //Deal 12 cards
     //Use the existing deal12 function to populate the board with 12 new cards
     deal12();
+  }
+
+  resetTimer() { 
+    this.timer.reset();
+    this.timer.start();
   }
 }
