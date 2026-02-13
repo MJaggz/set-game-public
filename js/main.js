@@ -289,7 +289,7 @@ function deal(amount = 12) {
         // Re-check if we have a set now
         setOnGameBoard = findAnySet(cards);
         
-        if (deck.isEmpty()) {
+        if (deck.isEmpty() && setOnGameBoard === null) {
             // endGame(); // Optional: Handle end of game if deck runs out
             break;
         }; 
