@@ -2,8 +2,8 @@ class Game {
   constructor() {
     //html element for timer
     this.timerDisplay = document.getElementById('timer');
-    //create the timer obj with 5 min limit
-    this.timer = new Timer(this.timerDisplay, 5);
+    //create the timer obj with 10 min limit
+    this.timer = new Timer(this.timerDisplay, 10);
     //get start game button
     this.startGameBtn = document.getElementById('start-game-btn');
     //add event listener to start button
