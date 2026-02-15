@@ -73,7 +73,7 @@ class Card {
     this.#cardProps.shape = shape;
     this.#cardProps.color = color;
     this.#cardProps.shading = shading;
-    this.#cardProps.numOfShapes = numOfShapes;
+    this.#cardProps.numOfShapes = Number(numOfShapes);
   };
 
   // Function that returns the card properties (shape, color, shading, numOfShapes)

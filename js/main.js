@@ -24,9 +24,10 @@ resetGameBtn.addEventListener("click", resetBoard);
 hintBtn.addEventListener("click", hintBtnHandler);
 checkSetBtn.addEventListener("click", checkSetBtnHandler);
 //Timer end callback function to show end game popup and reset board after time is up
-game.timer.onTimeUp = () => {
+game.timer.onTimeUp = onTimeUp;
 
-    //stop user interactions immediately
+function onTimeUp() {
+        //stop user interactions immediately
     checkSetBtn.disabled = true;
     hintBtn.disabled = true;
 
@@ -40,9 +41,7 @@ game.timer.onTimeUp = () => {
     setTimeout(() => {
         resetBoard();
     }, 4000);
-};
-
-
+}
 // Function to generate a hint message based on a set of cards on the board
 // Param: setOnBoard (an array of 3 Card objects that form a set on the board)
 function generateHint(setOnBoard) {
@@ -51,6 +50,8 @@ function generateHint(setOnBoard) {
         case 1:
             if (setOnBoard[0].dataset.shape === setOnBoard[1].dataset.shape) {
                 showPopupSuccess("HINT: The set of cards have all the same shapes.");
+                console.log(setOnBoard[0].dataset.shape);
+                console.log(setOnBoard[1].dataset.shape);
             } else {
                 showPopupSuccess("HINT: The set of cards have all different shapes.");
             };
@@ -58,6 +59,8 @@ function generateHint(setOnBoard) {
         case 2:
             if (setOnBoard[0].dataset.color === setOnBoard[1].dataset.color) {
                 showPopupSuccess("HINT: The set of cards have all the same color.");
+                console.log(setOnBoard[0].dataset.color);
+                console.log(setOnBoard[1].dataset.color);
             } else {
                 showPopupSuccess("HINT: The set of cards have all different colors.");
             };
@@ -65,8 +68,12 @@ function generateHint(setOnBoard) {
         case 3:
             if (setOnBoard[0].dataset.shading === setOnBoard[1].dataset.shading) {
                 showPopupSuccess("HINT: The set of cards have all the same shading.");
+                console.log(setOnBoard[0].dataset.shading);
+                console.log(setOnBoard[1].dataset.shading);
             } else {
                 showPopupSuccess("HINT: The set of cards have all different shading.");
+                                console.log(setOnBoard[0].dataset.shading);
+                console.log(setOnBoard[1].dataset.shading);
             };
             break;
         case 4:
@@ -80,8 +87,13 @@ function generateHint(setOnBoard) {
 };
 // Function to handle hint button click, generates a hint based on a set of cards on the board, and disables the hint button after use
 function hintBtnHandler() {
-    generateHint(findAnySet(cards)); // Generate hint message
-    hintBtn.disabled = true; // Disable hint btn after use
+    const potentialSet = findAnySet(cards);
+    if (potentialSet) {
+        generateHint(potentialSet);
+        hintBtn.disabled = true;
+    } else {
+        showPopupSuccess("No sets left on the board!");
+    }
 }
 // Function to handle check set button click, checks if the selected cards form a set, updates game state accordingly, and resets selection
 function checkSetBtnHandler() {
@@ -92,7 +104,7 @@ function checkSetBtnHandler() {
         selectedCards[1],
         selectedCards[2]
     );
-
+    console.log("set validity: " + setValid);
     if (setValid) {
         console.log("Found a SET!");
         setsFound++;
@@ -100,6 +112,12 @@ function checkSetBtnHandler() {
         showPopupSuccess("Set Found!");
         //store the set in confirmed sets
         selectedCards.forEach(card => gameBoard.removeChild(card));
+        // Inside checkSetBtnHandler, after removing from gameBoard:
+        for (let i = cards.length - 1; i >= 0; i--) {
+            if (selectedCards.includes(cards[i])) {
+                cards.splice(i, 1);
+            }
+        }
         deal(3); // Deal 3 new cards to replace the ones that were removed
         cardsLeftText.textContent = deck.size();
         saveConfirmedSet(
