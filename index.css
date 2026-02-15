@@ -314,17 +314,6 @@ button:disabled {
     font-size: 0.9rem;
 }
 
-/* Settings for SET banner*/
-.banner {
-    width: 100%;
-    max-width: 900px;
-    height: 120px;
-    display: block;
-    margin: 0 auto 10px auto;
-    border-radius: 26px;
-    overflow: hidden;
-}
-
 /* Responsive adjustments. This is what happens when the screen size is reduced */
 @media (max-width: 768px) {
     .game-info {
