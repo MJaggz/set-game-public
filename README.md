@@ -1,12 +1,13 @@
 # SET Game
 
-This is a browser-based implementation of the card game **SET** built with HTML, CSS, and JavaScript.This implementation is solo variation derived from the official SET rules. The player has five minutes to find as many SETS as possible.
+This is a browser-based implementation of the card game **SET** built with HTML, CSS, and JavaScript.  
+This implementation is solo variation derived from the official SET rules. The player has five minutes to find as many SETS as possible.
 
 ---
 
-##  Development Team
+## Development Team
 
-This game was developed for the course CSE 3901 at the Ohio State University by the following authors:
+This game was developed for the course CSE 3901 at The Ohio State University by the following authors:
 
 Mohamed Jama  
 Jay Koduru  
@@ -16,7 +17,45 @@ Daphne Kaur
 
 ---
 
-##  Overview
+## Public Repository Notice
+
+This repository is a public mirror of the original private class repository, shared with permission from the professor and teammates for portfolio purposes.
+
+The original work was completed as a collaborative academic group project.
+
+---
+
+## My Contributions (Mohamed Jama)
+
+I contributed to the game logic, state management, and end-game experience.  
+My work focused on gameplay correctness, data persistence, and user feedback.
+
+### Gameplay Logic
+- Implemented full SET validation logic using attribute comparison rules  
+- Built reusable `isSet()` and `findAnySet()` logic functions  
+- Integrated set detection into game interaction flow  
+
+### Set Storage System
+- Designed persistent storage for confirmed sets  
+- Prevented duplicate set counting  
+- Implemented unique set ID generation independent of card order  
+- Enabled storage system for hint generation and scoring  
+
+### End-Game Experience
+- Replaced default alert timer with styled in-game popup  
+- Implemented final score display when timer expires  
+- Connected timer expiration to full board reset  
+- Synced UI state with game reset flow  
+
+### Game State Integration
+- Connected set validation to board updates  
+- Managed card removal and replacement after valid sets  
+- Synced score tracking with UI display  
+- Integrated storage system with hint system  
+
+---
+
+## Overview
 
 This project implements the Set card game using object-oriented JavaScript.
 
@@ -30,7 +69,43 @@ The game includes:
 
 ---
 
-##  Tech Stack
+## Demo / Screenshots
+
+### Game Launch
+![Game's appearance at launch with "Start game" button highlighted](images/image.png)
+
+### Initial Deal (12 Cards + Timer Start)
+![Game after pressing start game button](images/image-1.png)
+
+### Selecting Cards
+![Three cards selected](images/image-2.png)
+
+### Checking a Set
+![Check set button highlighted](images/image-3.png)
+
+### Invalid Set Feedback
+![Not a set popup](images/image-4.png)
+
+### Valid Set Confirmation
+![Set found popup](images/image-5.png)
+
+### Hint System
+![Hint button highlighted](images/image-6.png)
+
+![Hint popup message](images/image-7.png)
+
+### Reset Game
+![Reset button highlighted](images/image-8.png)
+
+### End Game Result
+![Final score popup](images/image-9.png)
+
+### Rules Section
+![Rules description](images/image-10.png)
+
+---
+
+## Tech Stack
 
 - HTML5 
 - CSS3 
@@ -38,7 +113,7 @@ The game includes:
 
 ---
 
-## 📂 Directory Structure
+## Directory Structure
 
 ```bash
 Team-1-Lab-1/
@@ -64,80 +139,5 @@ Team-1-Lab-1/
     ├── timer.js
     ├── game.js
     ├── setLogic.js
-    ├── etStorage.js
+    ├── setStorage.js
     └── main.js
-```
-
----
-
-
-##  How to Run
-
-1. Download or clone the repository.
-2. Open `index.html` in a web browser.
-
-No server is required.
-
----
-
-## Game Controls
-
-- Start Game
-- Reset
-- Hint
-- Check Set
-
----
-
-
-##  How to Play
-
-1. Click the **Start Game** button.
-  
-![Game's appearance at launch with "Start game" button highlighted](images/image.png)  
-  
-The game deals 12 unique cards. The 5:00 minute countdown timer will begin. More cards may become available if no SET is currently on the table.
-
-![Game after pressing "Start game" button. 12 unique cards are dealt on the table showing cards with three different shapes, colors, shading, and numbers.](images/image-1.png)  
-  
-2. Select three cards.  
-
-![Three cards are highlighted for selection](images/image-2.png)  
-
-3. Click **Check Set**.  
-
-![Shows the game board with "Check Set" buttom highlighted.](images/image-3.png)  
-
-4. A valid set must have each attribute either:
-   - All the same, or
-   - All different 
-If the cards do not form a SET, the game will notify you to try again and deselect the cards for you.  
-
-![Shows a popup message which indicates the selected cards are not a SET.](images/image-4.png)  
-
-If you are successful, the game will confirm you found a SET and add it to your score.  
-
-![Shows a popup message that confirms you found a SET.](images/image-5.png)  
-
-5. If you need some help, a hint may be available. If the **Hint** button is lit up, you can click it to get one.  
-
-![Shows the game board with "Hint" button highlighted.](images/image-6.png)  
-
-![Shows a popup containing the hint "The set of cards contain all different number of shapes"](images/image-7.png)  
-
-After viewing the hint, the **Hint** button is no longer available.  
-
-6. At any time, you can click the **Reset** button to quit playing the current game.  
-
-![Shows the game board with "Reset" button highlighted.](images/image-8.png)  
-  
-7. When time reaches 0, the game ends and a popup displays the final score.  
-
-![Shows a popup denoting that time is up and a score of 5.](images/image-9.png)  
-
-8. The description of rules is available below the game board.
-
-![Image showing the description of rules under the game board.](images/image-10.png)
-
----
-
